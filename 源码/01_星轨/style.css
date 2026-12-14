@@ -1,0 +1,43 @@
+*{box-sizing:border-box}
+body{margin:0;background:#04070c;color:#fff8ea;font:14px system-ui,"PingFang SC",sans-serif;letter-spacing:.07em;user-select:none;overflow:hidden}
+#stage{position:absolute;inset:0;margin:auto;overflow:hidden;--gold:#edca88;--pad:clamp(20px,4vw,78px)}
+canvas{display:block;width:100%;height:100%;cursor:grab;touch-action:none} canvas:active{cursor:grabbing}
+#interface{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:space-between;pointer-events:none;background:linear-gradient(#0109149c,transparent 22%,transparent 68%,#020812c9);text-shadow:0 2px 10px #02091499}
+.clean #interface,[hidden]{display:none!important}.clean canvas{cursor:none}
+header,footer{padding:clamp(20px,4vh,56px) var(--pad)}
+header,.tools,.brand,section,button,#picker{display:flex;align-items:center}
+header,#above{justify-content:space-between}
+.brand{gap:13px}.brand svg{width:47px;color:var(--gold)}
+b,strong{font:500 23px "Songti SC",STSong,"Noto Serif CJK SC",serif;letter-spacing:.27em}
+small{display:block;font:500 9px Arial,sans-serif;letter-spacing:.23em;color:var(--gold);margin-top:4px}
+.tools{gap:12px}
+button,input{pointer-events:auto;cursor:pointer}
+button{font:inherit;letter-spacing:inherit;color:inherit;justify-content:center;gap:9px;border:none;background:none;padding:9px;transition:color .2s,background .2s;border-radius:40px}
+button:hover,#wire.active,.chosen{color:var(--gold);background:#9dbbdf1c}
+button svg{fill:none;stroke:currentColor;stroke-width:1.55;stroke-linecap:round;stroke-linejoin:round;width:21px;height:21px}
+.off{display:none}.mute .off{display:block}.mute path:first-child{opacity:.4}.portrait #frame svg{transform:rotate(90deg)}
+#above{margin-bottom:24px;gap:12px}#tag{font-size:10px;margin:0 0 7px;letter-spacing:.2em}strong{font-size:clamp(21px,2vw,32px);letter-spacing:.16em}
+#take{border:1px solid #e6ca945e;background:#09152580;backdrop-filter:blur(14px);font-size:13px;padding:10px 19px;white-space:nowrap}
+#take svg{color:var(--gold)}#take:hover{background:#152335be}
+#transport{gap:20px}#play{width:44px;height:44px;border-radius:50%;border:1px solid #ffe4b899;color:var(--gold)} #play svg{stroke-width:0;fill:currentColor}
+time{font:12px ui-monospace,Menlo,monospace;letter-spacing:.05em;color:#f7f1e3bf}
+#count{color:var(--gold)}
+#scrub{position:relative;flex:1;height:32px;display:flex;align-items:center}
+input{appearance:none;margin:0;background:linear-gradient(to right,var(--gold) var(--pct,0%),#ffffff50 var(--pct,0%)) center/100% 2px no-repeat;width:100%;height:32px}
+input::-webkit-slider-thumb{appearance:none;border-radius:50%;background:#ffe1a7;width:9px;height:9px;box-shadow:0 0 12px #ffc365}
+#scrub i{position:absolute;left:25%;height:7px;width:2px;background:#edd3a5b0}#scrub i+i{left:50%}#scrub i+i+i{left:75%}
+#wire{font-size:13px}#picker{gap:5px;flex-wrap:wrap;justify-content:center}
+#picker button{flex-direction:column;font-size:11px;gap:5px;border-radius:8px}
+#picker i{width:22px;height:22px;border-radius:50%;box-shadow:inset -5px -4px 8px #030919e0,inset 1px 1px 3px #fff9}
+#compare{display:none;position:absolute;top:0;left:50%;height:100%;border-left:1px solid #efd196bb;pointer-events:none}
+#compare span{position:absolute;top:19%;left:10px;font:10px Menlo,monospace;letter-spacing:.16em;color:#ffddac}
+.split #compare{display:block}
+#status{position:fixed;inset:0;display:grid;place-items:center;background:#081422;font:15px monospace;color:#ecc389;pointer-events:none}
+#status:empty{display:none}
+.narrow #above{margin-bottom:13px}.narrow #transport{gap:9px}.narrow #wire span,.narrow .tools #full{display:none}.narrow #play{width:34px;height:34px}.narrow .tools{gap:1px}
+.narrow #take{font-size:12px;padding:8px 12px}.narrow #picker{position:absolute;bottom:139px;left:0;right:0;gap:0}.narrow #picker button{padding:6px}.narrow header,.narrow footer{padding:22px 16px}.narrow .brand svg{width:38px}.narrow #tag{font-size:8px}.narrow time{font-size:10px}
+@media(max-height:510px){#stage header,#stage footer{padding:12px 24px}#stage #above{margin-bottom:7px}.brand svg{width:36px}#play{width:34px;height:34px}#stage #picker{bottom:110px}}
+#still{position:absolute;inset:0;pointer-events:none;opacity:0}
+aside{display:none;font-size:12px;color:#ffedccbf;letter-spacing:.14em}
+.exploring:not(.narrow) aside{display:block}
+#interface button:focus-visible,input:focus-visible{outline:2px solid #ebc587;outline-offset:4px}

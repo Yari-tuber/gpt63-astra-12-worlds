@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>一池碎金 · 午后浴场</title>
+<link rel="stylesheet" href="./style.css">
+<script>if(new URLSearchParams(location.search).get('clean')==='1')document.documentElement.className='clean';</script>
+</head>
+<body>
+<canvas id="view" aria-label="白石浴场，轻点水面制造涟漪，拖动铜球或拖动画面转动视角"></canvas>
+<div id="ui">
+<header><h1>一池碎金</h1><span>MERIDIES</span></header>
+<section id="tools">
+<div id="solar" title="拖动日轮改变日光方向" role="slider" tabindex="0" aria-label="调整太阳，方向键微调"><div id="sun"></div></div>
+<div class="legend">日光</div>
+<button id="freeze" aria-pressed="false" title="冻结波形，拖动画面转动镜头 (F)">冻结水面</button>
+<button id="reflect" aria-pressed="true">反射</button>
+<button id="refract" aria-pressed="true">折射</button>
+</section>
+<footer>
+<div id="hint">轻点水面唤起涟漪　·　拖动铜球或日光　·　拖动画面环顾</div>
+<input type="range" min="0" max="32" step=".01" value="0" id="line" aria-label="运镜时间">
+<div class="controls">
+<button id="play" title="暂停或继续运镜 (空格)">Ⅱ</button>
+<span id="clock">00:00</span><span class="dim">/　00:32</span>
+<div class="space"></div>
+<button id="reset" title="恢复初始状态 (R)">重放</button>
+<button id="audio" aria-pressed="false">水声</button>
+<button id="stats" title="切换性能监视">性能</button>
+<button id="hide" title="按 H 恢复界面">隐藏</button>
+</div>
+</footer>
+<output id="meter" hidden></output>
+</div>
+<pre id="error" hidden></pre>
+<script src="./shaders.js"></script>
+<script src="./bath.js"></script>
+</body></html>

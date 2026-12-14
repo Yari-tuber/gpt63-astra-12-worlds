@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<title>红星成双 · 引力透镜</title>
+<link rel="stylesheet" href="style.css">
+<script>if(new URLSearchParams(location.search).get('clean')==='1')document.documentElement.classList.add('clean')</script>
+</head>
+<body>
+<svg aria-hidden="true" style="position:absolute;width:0;height:0"><defs>
+<symbol id="eye" viewBox="0 0 24 24"><path d="M2 12Q12 -3 22 12Q12 27 2 12Z"/><circle cx="12" cy="12" r="3.4"/></symbol>
+<symbol id="rays" viewBox="0 0 24 24"><path d="M2 12L12 5L22 10L12 19L2 12M12 2V22" /><circle cx="12" cy="12" r="1.7" fill="currentColor"/></symbol>
+<symbol id="stars" viewBox="0 0 24 24"><path d="M9 4Q10 13 17 13Q10 14 9 22Q8 14 1 13Q8 13 9 4ZM18 1Q18 6 23 6Q18 6 18 11Q18 6 13 6Q18 6 18 1Z"/></symbol>
+<symbol id="info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.3"/><path d="M12 16v-5M12 7.5v.35" stroke-width="2.2"/></symbol>
+<symbol id="expand" viewBox="0 0 24 24"><path d="M3 9V4H8M16 4H21V9M21 15V20H16M8 20H3V15"/></symbol>
+<symbol id="contract" viewBox="0 0 24 24"><path d="M3 9H8V4M16 4V9H21M21 15H16V20M8 20V15H3"/></symbol>
+<symbol id="play" viewBox="0 0 24 24"><path d="M7 4.9Q7 3 9 4.3L20 11Q21.6 12 20 13L9 19.7Q7 21 7 19Z" fill="currentColor" stroke="none"/></symbol>
+<symbol id="pause" viewBox="0 0 24 24"><path d="M8.5 5.8V18.2M15.5 5.8V18.2" stroke-width="3.5"/></symbol>
+<symbol id="target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="7.5"/><circle cx="12" cy="12" r="1.25"/><path d="M1 12H6M18 12H23M12 1V6M12 18V23"/></symbol>
+<symbol id="restart" viewBox="0 0 24 24"><path d="M4 10a8.2 8.2 0 1 1 2 8M4 4V10H10"/></symbol>
+<symbol id="close" viewBox="0 0 24 24"><path d="M5 5L19 19M5 19L19 5"/></symbol>
+</defs></svg>
+<main id="stage" aria-label="引力透镜模拟。拖动红星移动光源，方向键微调，按 C 精确对准。">
+<canvas id="space"></canvas><canvas id="overlay"></canvas>
+</main>
+<header class="ui">
+<div class="brand">
+<svg class="logo" viewBox="0 0 52 52"><circle cx="26" cy="26" r="16.7" stroke-width="1.7"/><ellipse cx="26" cy="26" rx="26" ry="8.4" transform="rotate(-38 26 26)" stroke-width="1.45"/><circle cx="40.1" cy="12.1" r="4.6" stroke="#0c1424" stroke-width="1.4" fill="#ff535e"/></svg>
+<div><h1>红星成双</h1><small>GRAVITATIONAL LENSING</small></div>
+</div>
+<nav aria-label="视图">
+<button data-view="0" aria-pressed="true"><svg><use href="#eye"/></svg>观察者视角</button>
+<button data-view="1" aria-pressed="false"><svg><use href="#rays"/></svg>侧面光路图</button>
+<button data-view="2" aria-pressed="false"><svg><use href="#stars"/></svg>源星图</button>
+</nav>
+<div class="top-tools"><button id="about" title="模型说明"><svg><use href="#info"/></svg><span>模型说明</span></button><button id="full" title="全屏" aria-label="切换全屏"><svg><use href="#expand"/></svg></button></div>
+</header>
+<section id="readouts" class="ui">
+<div id="signal"><div class="micro"><i></i>红星光变</div><canvas width="396" height="76" id="wave"></canvas></div>
+<div class="numeric"><div class="micro">光源偏移</div><div>β <b id="dist"></b> <span>θ<sub>E</sub></span></div></div>
+</section>
+<section class="ui" id="dock" aria-label="控制面板">
+<div id="tour"><button id="go" aria-label="播放导览"><svg><use href="#play"/></svg></button><label for="time">导览 <output id="counter">00 / 20 s</output><input type="range" id="time" min="0" max="20" step=".01" value="0" aria-label="导览进度"></label></div>
+<div class="divider"></div>
+<label class="switch">红星<input type="checkbox" id="star" checked><span></span></label>
+<label id="size">光源半径 <output id="value"></output><input id="radius" type="range" min=".01" max=".14" step=".005" value=".035" aria-label="光源半径"></label>
+<label class="switch">辉光<input type="checkbox" id="bloom" checked><span></span></label>
+<div class="divider"></div>
+<div class="actions"><button id="center"><svg><use href="#target"/></svg>精确对准</button><button id="reset" title="重置" aria-label="重置"><svg><use href="#restart"/></svg></button></div>
+</section>
+<dialog id="help">
+<button id="dismiss" aria-label="关闭"><svg><use href="#close"/></svg></button>
+<h2>一颗红星，两个像</h2>
+<p>拖动红星，或在源星图里选择位置。观察者视角下，拖动控制的是光源偏移。靠近光轴时，第二个像从暗圆盘后显现。两像的光变同步。点「精确对准」可看到爱因斯坦环。</p>
+<h3>单点质量 · 薄透镜</h3>
+<p>角度以爱因斯坦角 θ<sub>E</sub> 为单位。沿光源方向取正，β 为源中心偏移量。两个点像位于透镜两侧，带符号的位置为</p>
+<div class="math">θ<sub>±</sub> = ( β ± √(β² + 4) ) / 2</div>
+<p>当 β = 0 时，点源解退化为半径 1 的环。对有限半径 ρ 的红星，逐像素反查源面，完全对准时环宽为 ρ。源中心尚未对准时，若源面覆盖光轴，也会出现完整的偏心环。</p>
+<h3>示意范围</h3>
+<p>忽略时间延迟。暗圆盘是额外的遮挡蒙版（半径 0.78 θ<sub>E</sub>），不改变方程的解。星野为程序生成。光晕、衍射尖峰和暗天体轮廓仅作视觉装饰，并非精确的相对论模拟。侧图沿光源方向剖切，纵向放大。</p>
+<div class="keys">方向键微调　 C 对准　 空格播放 / 暂停　 R 重置</div>
+</dialog>
+<script src="lens.js"></script><script src="sky.js"></script><script src="render.js"></script><script src="app.js"></script>
+</body></html>

@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="zh-CN">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no">
+<title>画山成市 · 江上沙盘</title>
+<link rel="stylesheet" href="style.css"></head>
+<body data-mode="orbit">
+<canvas id="screen" aria-label="三维山城沙盘"></canvas>
+<div id="ui">
+<header>
+ <div class="brand">
+  <svg viewBox="0 0 44 48" width="42" height="46" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><rect x="1" y="1" width="42" height="46" rx="7" fill="#ad4027" stroke="none"/><rect x="4" y="4" width="36" height="40" rx="4" stroke-width=".9"/>
+  <path d="M8 29l7-13 3 6 6-14 12 21M12 29l4-6 3 5 6-12 3 8 2-3M9 33Q16 30 22 33T35 32M10 38Q15 35 22 38T34 37"/><circle cx="12" cy="12" r="2.3" fill="currentColor" stroke="none"/></svg>
+  <h1>画山成市</h1>
+ </div>
+ <nav>
+  <button id="seedBtn" data-i="dice" title="修改种子"><span>种子</span><b id="seedText">2718</b></button>
+  <button id="exportBtn" data-i="save" title="导出与导入"><span>导出</span></button>
+  <button id="helpBtn" data-i="help" title="操作指南" aria-label="操作指南"></button>
+  <button id="full" data-i="full" title="全屏" aria-label="全屏"></button>
+ </nav>
+</header>
+<div id="detourTools" hidden>
+ <button id="closure" aria-pressed="false" title="切换桥面通行状态"><i></i><span>今晚临时封桥</span><b id="closureState"></b></button>
+ <button id="review" data-i="play" title="审阅绕行 · 34 秒">绕行审阅</button>
+</div>
+<div id="shotInfo" hidden><strong id="shot"></strong><span id="caption"></span></div>
+<div id="menu" hidden></div>
+<section id="sceneInfo">
+ <div id="number"></div>
+ <div class="row"><h2 id="name"></h2><button data-i="left" id="prev" aria-label="上一座山城"></button><button data-i="right" id="next" aria-label="下一座山城"></button></div>
+ <div id="stats"></div>
+</section>
+<div id="dock" class="toolbar">
+ <button id="paint" class="accent" data-i="brush">绘制山脊</button>
+ <button id="walk" data-i="walk">入城漫步</button>
+ <button id="film" data-i="play">下山跟拍</button>
+</div>
+<button id="compass" title="回到初始机位" aria-label="回到初始机位">
+<svg viewBox="0 0 80 80" fill="none" stroke="currentColor">
+ <circle cx="40" cy="40" r="31" opacity=".55"/><circle cx="40" cy="40" r="26" stroke-dasharray="1 3.08" opacity=".5" stroke-width="3"/>
+ <path d="M40 2V12M40 68v10M2 40h10M68 40h10"/><path d="M40 17L33 44L40 40L47 44Z" fill="#ffdaa0" stroke="none"/><path d="M40 63L33 44L40 40L47 44Z" fill="#fff2d6" opacity=".48" stroke="none"/>
+</svg><small>北</small></button>
+<div id="editPanel" hidden>
+ <div class="steps"><b>一　画山脊</b><b>二　落码头</b><b>三　点茶铺</b></div>
+ <p id="editHint"></p>
+ <div class="row"><button id="abort">返回</button><button id="undo" data-i="redo">重画</button><button id="confirm" class="accent">生成山城</button></div>
+</div>
+<div id="walkbar" class="toolbar" hidden>
+ <button id="home" data-i="home">俯瞰</button>
+ <button id="assist" data-i="route"></button>
+ <button id="again" data-i="redo">重走</button>
+ <button id="forward" data-i="walk" class="accent">按住前进</button>
+</div>
+<div id="filmbar" class="toolbar" hidden>
+ <button id="quit" data-i="home">俯瞰</button><button id="pause" data-i="pause" aria-label="暂停或继续"></button><input type="range" id="time" min="0" max="64" step=".01" value="0" aria-label="影片进度"><output id="counter"></output><button id="replay" data-i="redo" aria-label="重放"></button>
+</div>
+<div id="walkInfo" hidden></div>
+<div id="toast" aria-live="polite" hidden></div>
+<input hidden type="file" id="upload" accept="application/json,.json">
+</div>
+<script>
+if(new URLSearchParams(location.search).get('clean')==='1')document.body.classList.add('clean');
+window.onerror=(m,f,l)=>{let el=document.createElement('pre');el.style='position:absolute;top:0;left:0;padding:20px;background:#333;white-space:pre-wrap';el.textContent=m+' '+l;document.body.append(el)}
+</script>
+<script src="vendor/three.js"></script>
+<script src="terrain.js"></script><script src="craft.js"></script><script src="render.js"></script>
+<script src="editor.js"></script><script src="tour.js"></script><script src="detour.js"></script><script src="app.js"></script><script src="frames.js"></script>
+</body></html>

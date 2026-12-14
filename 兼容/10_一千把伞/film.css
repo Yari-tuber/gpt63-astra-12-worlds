@@ -1,0 +1,51 @@
+:root{color-scheme:dark;--orange:#ffa451;--pad:clamp(18px,3.4vw,70px);font:14px/1.4 "PingFang SC","Microsoft YaHei",sans-serif;color:#f8f5ee}
+*{box-sizing:border-box}
+[hidden],.clean .ui,.clean #pair,.clean #guide{display:none!important}
+body{background:#070b10;overflow:hidden;margin:0;user-select:none}
+main{position:absolute;inset:0;margin:auto;width:min(100vw,177.77778vh);height:min(100vh,56.25vw)}
+canvas{width:100%;height:100%;display:block;touch-action:none}
+body.orbit canvas{cursor:grab}body.aim canvas{cursor:crosshair}
+header,footer{position:fixed;left:0;right:0;pointer-events:none;z-index:2}
+header{display:flex;align-items:center;justify-content:space-between;top:0;padding:clamp(16px,3.6vh,42px) var(--pad) 55px;background:linear-gradient(#050e1acd,transparent)}
+footer{bottom:0;padding:65px var(--pad) clamp(14px,3.1vh,36px);background:linear-gradient(transparent,#07101be8 72%,#060d15f2)}
+.brand,.tools,nav,button,.readout{display:flex;align-items:center}
+.emblem{color:var(--orange);width:42px;display:flex;margin-right:13px}
+h1{font:600 25px/1.2 "Songti SC",STSong,serif;letter-spacing:.18em;margin:0}
+h1 span{font:400 13px "PingFang SC",sans-serif;letter-spacing:.23em;margin-left:13px;opacity:.82}
+small{font:10px/1.8 ui-monospace,monospace;color:#d1d9e0;letter-spacing:.205em}
+nav{pointer-events:auto;padding:4px;border:1px solid #ffffff29;border-radius:26px;background:#0b1824a8;backdrop-filter:blur(16px)}
+button{appearance:none;justify-content:center;gap:7px;font:inherit;font-size:13px;letter-spacing:.04em;color:inherit;background:transparent;border:0;border-radius:22px;height:36px;padding:0 14px;cursor:pointer;white-space:nowrap;pointer-events:auto;transition:background .2s}
+button:not(#play) svg{fill:none;stroke:currentColor;stroke-width:1.65;stroke-linecap:round;stroke-linejoin:round}
+button svg{width:18px;height:18px;flex-shrink:0}
+button:hover{background:#ffffff21}
+nav .on,#play{color:#151c24;background:var(--orange)}
+.tools .on{color:#ffb268;background:#cc6c2529}
+#play{height:40px;width:40px;padding:0;margin-right:5px}
+#play:hover{background:#ffc68d}
+.tools{gap:4px;pointer-events:auto}
+.grow{flex:1}
+.readout{justify-content:space-between;text-shadow:0 1px 5px #000}
+#caption{font-size:13px;letter-spacing:.15em}
+#counter,#speedText{font:12px ui-monospace,Menlo,monospace;color:#b9c2ce}
+#stamp{font-weight:500;color:white}
+.rail{position:relative;display:flex;align-items:center;height:26px;margin:2px 0 8px}
+.rail i{position:absolute;height:7px;width:2px;background:#fff;pointer-events:none;opacity:.86}
+input{margin:0;appearance:none;cursor:pointer;width:100%;height:24px;background:transparent;pointer-events:auto;--p:0%}
+input::-webkit-slider-runnable-track{height:3px;border-radius:4px;background:linear-gradient(to right,var(--orange) var(--p),#e5edf648 var(--p))}
+input::-webkit-slider-thumb{appearance:none;width:12px;height:12px;border-radius:50%;margin-top:-4.5px;background:#fff8ed;box-shadow:0 0 10px #0007}
+input::-moz-range-track{height:3px;background:#fff5}
+input::-moz-range-progress{background:var(--orange)}
+#speed{width:clamp(62px,9vw,128px);margin-left:8px;--p:100%}
+#speedText{min-width:48px;text-align:center;color:white}
+#hint,#error{position:fixed;z-index:3;top:16%;left:50%;transform:translateX(-50%);padding:9px 17px;background:#07101cce;border:1px solid #ffffff29;border-radius:20px;pointer-events:none;font-size:13px;text-align:center}
+#pair{position:absolute;display:flex;left:0;right:0;top:15%;height:70%;align-items:start}
+#pair span{width:50%;text-align:center;letter-spacing:.18em;color:#ffd8ab}
+#guide{position:absolute;border:1.5px solid #ffcb89;border-radius:50%;background:#ffba523a;pointer-events:none;transform:translate(-50%,-50%)}
+@media(max-width:760px){
+ :root{--pad:14px}header{align-items:flex-start}.emblem,#save span,h1 span,nav svg,#replay{display:none}
+ h1{font-size:21px}small{font-size:8px}
+ button{padding:0 7px;gap:3px;font-size:12px}.tools{gap:1px}#speed{width:48px;margin:0}#play{width:32px;height:32px}
+ #caption,#counter{font-size:11px}.rail{margin-bottom:2px}
+}
+@media(max-width:540px){.tools button span{white-space:nowrap}.tools #garden svg,.tools #compare svg{display:none}
+ #pair{top:4%}#hint{top:20%;width:85%}nav button{padding:0 9px}.brand small{display:none}}

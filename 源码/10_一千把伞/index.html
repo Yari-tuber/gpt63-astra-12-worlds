@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#090f14">
+<title>雨燕 · 一千把伞</title>
+<link rel="stylesheet" href="film.css">
+<script>
+if(new URLSearchParams(location.search).get('clean')==='1')document.documentElement.className='clean';
+window.addEventListener('error',e=>{const b=document.getElementById('error');if(b){b.hidden=false;b.textContent='画面初始化失败 · '+e.message}})
+</script>
+</head>
+<body>
+<main id="frame">
+<canvas id="scene" aria-label="雨燕，一千名行人走出露天剧场的实时三维长镜头"></canvas>
+<div id="error" hidden></div>
+<div id="guide" hidden></div>
+<div id="pair" hidden><span>A　无障碍</span><span id="variant">B　有花坛</span></div>
+</main>
+<header class="ui">
+ <div class="brand"><div class="emblem"><svg viewBox="0 0 42 42" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linejoin="round"><path d="m3 21 5-13 13-5 13 5 5 13-5 13-13 5-13-5zM3 21h36M8 8l26 26M21 3v36M8 34 34 8"/><circle cx="21" cy="21" r="3" fill="currentColor"/></svg></div>
+ <div><h1>雨燕<span>一千把伞</span></h1><small>SWIFT IN THE RAIN</small></div></div>
+ <nav aria-label="镜头">
+ <button data-view="film" class="on"><svg viewBox="0 0 24 24"><rect x="3" y="6" width="13" height="12" rx="2"/><path d="m16 10 5-3v10l-5-3"/></svg>长镜头</button>
+ <button data-view="lock"><svg viewBox="0 0 24 24"><path d="M2 12a10 10 0 0 1 20 0H2M12 2v1m0 9v7a2 2 0 0 0 4 0M7 12Q7 5 12 2q5 3 5 10"/></svg>锁定橙伞</button>
+ <button data-view="top"><svg viewBox="0 0 24 24"><path d="m2 9 10-6 10 6-10 6zM2 14l10 6 10-6"/></svg>俯看</button>
+ </nav>
+</header>
+<div id="hint" class="ui" hidden></div>
+<footer class="ui">
+<div class="readout"><span id="caption"></span><span id="counter"><b id="stamp">00:00.00</b>　/　00:25.00</span></div>
+<div class="rail">
+<input type="range" min="0" max="25" step=".001" value="0" aria-label="时间轴，秒" id="scrub">
+<i style="left:42.8%"></i><i style="left:62%"></i>
+</div>
+<div class="tools">
+<button id="play" aria-label="播放或暂停" title="播放 / 暂停　空格"><svg viewBox="0 0 24 24" fill="currentColor"><path id="stateIcon" d="M6 3 21 12 6 21Z"/></svg></button>
+<button id="replay" aria-label="从头播放" title="从头播放"><svg viewBox="0 0 24 24"><path d="M4 10a8 8 0 1 1 1 7M4 4v6h6"/></svg></button>
+<label for="speed" id="speedText">1.00×</label><input type="range" id="speed" min=".05" max="1" value="1" step=".05" aria-label="播放速度">
+<div class="grow"></div>
+<button id="garden"><svg viewBox="0 0 24 24"><path d="M12 20v-8Q12 4 3 5q0 9 9 7m0 4q0-8 9-8 0 8-9 8M6 20h12"/></svg><span>放花坛</span></button>
+<button id="compare"><svg viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M12 5v14"/></svg>俯视对照</button>
+<button id="save" title="导出当前版本的逐人轨迹 CSV" aria-label="导出轨迹"><svg viewBox="0 0 24 24"><path d="M12 3v13m-5-5 5 5 5-5M3 16v5h18v-5"/></svg><span>轨迹</span></button>
+<button id="hide" title="纯净观看 · H 恢复面板" aria-label="纯净观看"><svg viewBox="0 0 24 24"><path d="M9 3H3v6m12-6h6v6M3 15v6h6m6 0h6v-6"/></svg></button>
+</div></footer>
+<script src="motion.js"></script><script src="geometry.js"></script>
+<script src="shaders.js"></script><script src="render.js"></script><script src="film.js"></script>
+</body></html>

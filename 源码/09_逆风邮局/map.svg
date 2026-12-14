@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900" font-family="Avenir Next, PingFang SC, Microsoft YaHei, sans-serif" fill="#fff1cd">
+<defs>
+<radialGradient id="bg" cx=".31" cy=".38" r=".8"><stop stop-color="#174b5d"/><stop offset="1" stop-color="#0a2031"/></radialGradient>
+<linearGradient id="ice" x1=".81" y1=".06" x2=".21" y2=".91"><stop stop-color="#f9e6bd"/><stop offset=".41" stop-color="#7bcbc6"/><stop offset=".62" stop-color="#31637b"/><stop offset="1" stop-color="#1a304f"/></linearGradient>
+<pattern id="grid" width="44" height="44" patternUnits="userSpaceOnUse"><path d="M0 44V0H44" stroke="#89cec7" stroke-opacity=".14" fill="none"/></pattern>
+<pattern id="stripes" width="20" height="20" patternUnits="userSpaceOnUse" patternTransform="rotate(32)"><path d="M4 0V20" stroke="#ffdf95" stroke-width="5"/></pattern>
+<pattern id="docks" width="17" height="40" patternUnits="userSpaceOnUse"><rect width="16" height="40" fill="#996846"/></pattern>
+<g id="star" fill="#ffe2a1"><path d="M0 -10L2 -2L9 0L2 2L0 10L-2 2L-9 0L-2 -2Z"/></g>
+<g id="stop"><circle r="12" fill="#0b293e" stroke="#ffdf92" stroke-width="4"/><circle r="4" fill="#fff3ca"/></g>
+<g id="envelope" stroke="#ffe1a4" stroke-width="3" fill="none" stroke-linejoin="round"><rect x="-24" y="-16" width="48" height="32" rx="3"/><path d="M-23 -14L0 3L23 -14M-23 14L-7 -2M23 14L7 -2"/></g>
+<g id="sock"><path d="M0 0V-62" stroke="#fff0d4" stroke-width="5"/><path d="M0 -60L20 -65V-37L0 -60" fill="none" stroke="#ffe9bd" stroke-width="2"/><path d="M20 -65L88 -51V-34L20 -37Z" fill="#fa6047"/><path d="M34 -62L48 -59V-36L34 -36M61 -56L75 -54V-35L61 -35" fill="#fff5d7"/></g>
+<g id="arrow" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M-5 -7L3 0L-5 7" stroke="#a5fff2" stroke-width="4"/></g>
+</defs>
+<rect width="1600" height="900" fill="url(#bg)"/><rect width="1600" height="900" fill="url(#grid)"/>
+<path d="M65 126H1535M65 781H1535M767 158V747" stroke="#a6d2c4" stroke-opacity=".43" fill="none" stroke-width="1.5"/>
+<use href="#envelope" x="96" y="76"/>
+<text x="150" y="92" font-size="48" font-weight="bold" letter-spacing="5" font-family="Songti SC,serif">逆风邮局</text>
+<text x="415" y="87" fill="#ffe1a4" font-size="24" letter-spacing="5">盐星邮路俯视图</text>
+<text x="1535" y="84" text-anchor="end" font-size="18" fill="#9ac3c7" letter-spacing="5">HEADWIND POST　 /　 01</text>
+<g transform="translate(399 454)">
+<circle r="249" fill="none" stroke="#95f7ef" stroke-opacity=".33" stroke-dasharray="1 8" stroke-width="9"/>
+<circle r="211" fill="url(#ice)" stroke="#b0ffff" stroke-opacity=".45" stroke-width="4"/>
+<path d="M-173 -77L-98 -162L-28 -204L99 -163L41 -120L-21 -79L-45 -13L-127 8ZM78 -113L171 -107L208 -33L171 37L119 21L121 -30Z" fill="#fffadd" opacity=".47"/>
+<path d="M-133 72L-68 42L-48 -2L-26 11L-33 80L-83 99L-113 142L-159 127ZM-17 200L-49 160L11 119L63 29L102 44L164 119L71 194Z" fill="#132943" opacity=".53"/>
+<g stroke="#faffef" opacity=".28" fill="none"><ellipse rx="86" ry="211" transform="rotate(44)"/><ellipse rx="190" ry="211" transform="rotate(44)"/><ellipse rx="211" ry="66" transform="rotate(44)"/><circle r="159"/></g>
+<path d="M0 -225A225 225 0 1 1 -225 -13" fill="none" stroke="#ffce74" stroke-width="7"/>
+<path d="M-225 -13A225 225 0 0 1 0 -225" fill="none" stroke="#fff6c2" stroke-width="3" stroke-dasharray="5 11"/>
+<path d="M-71 214A225 225 0 0 1 -201 101" fill="none" stroke="#59f3ec" stroke-width="10"/>
+<use href="#stop" x="0" y="-225"/><use href="#stop" x="199" y="-105"/><use href="#stop" x="198" y="107"/>
+<use href="#stop" x="94" y="204"/><use href="#stop" x="-91" y="206"/><use href="#stop" x="-225" y="-13"/>
+<path d="M111 -204l19 19-26 -6M234 -11l-9 23-9 -23M-224 61l-1 -23 17 19" fill="#ffda81"/>
+<use href="#sock" transform="translate(64 -213) scale(.68)"/><use href="#sock" transform="translate(229 -32) scale(-.68 .68)"/>
+<g text-anchor="middle" letter-spacing="2" font-size="24" font-weight="600">
+<text y="-274">日照盐田</text><text x="260" y="-143">收帆</text>
+<text x="256" y="156">背光盐洞</text><text x="122" y="261">风塔</text>
+<text x="-136" y="257" fill="#8bfff0">旋桥</text>
+<text x="-282" y="-43">灯塔</text><text x="-217" y="-191" font-size="18" fill="#ffdfa3">回信</text>
+</g>
+<circle r="70" fill="#0b3048" fill-opacity=".84" stroke="#ffdf92"/><use href="#envelope" y="-9"/>
+<text y="35" text-anchor="middle" font-size="16" letter-spacing="3">顺时针</text>
+</g>
+<g transform="translate(831 165)">
+<text font-size="30" font-weight="600" y="25" letter-spacing="3">风塔与旋桥</text>
+<text font-size="16" fill="#a0ccd2" x="703" y="21" text-anchor="end" letter-spacing="3">局部展开　 /　 俯视</text>
+<g transform="translate(0 82)">
+<rect x="0" width="702" height="347" rx="14" fill="#0b1e36"/>
+<path d="M0 0H209L190 52L217 104L182 171L224 245L195 309L210 347H0ZM702 0H515L496 59L522 118L494 175L518 225L487 276L523 347H702Z" fill="#28566a"/>
+<path d="M0 0H186L168 50L191 104L155 171L197 245L170 309L184 347H0ZM702 0H541L521 59L549 118L523 175L544 225L511 276L551 347H702Z" fill="#367082"/>
+<path d="M6 174H696" fill="none" stroke="#214254" stroke-width="42"/>
+<path d="M6 174H696" fill="none" stroke="#ffca6a" stroke-width="5" stroke-dasharray="13 9"/>
+<circle cx="351" cy="174" r="173" stroke="#8bece3" stroke-dasharray="3 8" stroke-opacity=".62" fill="none"/>
+<g fill="none" stroke-linecap="round">
+<path d="M58 174C120 174 134 33 197 61L505 287C564 316 582 174 645 174" stroke="#0e4054" stroke-width="38"/>
+<path d="M58 174C120 174 134 33 197 61L505 287C564 316 582 174 645 174" stroke="#40d1cb" stroke-width="27"/>
+</g>
+<circle cx="351" cy="174" r="56" fill="#123c4b" stroke="#df9953" stroke-width="10" stroke-dasharray="10 6"/>
+<g transform="translate(351 174) rotate(36.67)">
+<rect x="-190" y="-21" width="380" height="42" fill="url(#docks)" stroke="#ffcb71" stroke-width="4" rx="3"/>
+<path d="M-176 0H176" stroke="#78fff1" stroke-width="4"/>
+<circle r="16" stroke="#ffdc84" stroke-width="4" fill="#175269"/><use href="#star"/>
+</g>
+<use href="#arrow" transform="translate(101 146) rotate(-53)"/><use href="#arrow" transform="translate(150 76) rotate(-38)"/>
+<use href="#arrow" transform="translate(551 275) rotate(-46)"/><use href="#arrow" transform="translate(597 211) rotate(-56)"/>
+<use href="#stop" x="58" y="174"/><use href="#stop" x="645" y="174"/>
+<text x="26" y="224" font-size="20">风塔</text><text x="594" y="140" font-size="20">去灯塔</text>
+<text x="32" y="48" font-size="19" fill="#9afff0">蓝灯道</text>
+<text x="273" y="316" font-size="18" fill="#99bfd0" letter-spacing="4">盐　谷</text>
+</g>
+<g font-size="23"><path d="M1 483H66" stroke="#ffca6a" stroke-width="5" stroke-dasharray="12 7"/><text x="93" y="492">原桥位　<tspan fill="#b5d2d5" font-size="21">保留风塔方向，沿直路上桥。</tspan></text>
+<path d="M1 539H66" stroke="#58e9da" stroke-width="6"/><text x="93" y="548">转桥后　<tspan fill="#b5d2d5" font-size="21">在岔口按 ↑ 选蓝灯道，再向右走。</tspan></text></g>
+</g>
+<g font-size="23" text-anchor="middle">
+<text x="235" y="844">←　→　行走</text>
+<text x="583" y="844">顺风按住空格展帆</text>
+<text x="998" y="844">E　扳塔一次 / 投信</text>
+<text x="1375" y="844">R　重新出发</text>
+</g>
+<use href="#star" x="398" y="836"/><use href="#star" x="797" y="836"/><use href="#star" x="1212" y="836"/>
+</svg>

@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>涨潮才开演 · 潮汐大剧院</title>
+<script>if(new URLSearchParams(location.search).get("clean")==="1")document.documentElement.className="clean"</script>
+<link rel="stylesheet" href="style.css">
+</head>
+<body style="margin:0;background:#070d11;color:#f9eed7">
+<canvas id="view" style="display:block;width:100vw;height:100dvh"></canvas>
+<div id="error" style="display:none">请启用浏览器硬件加速并使用支持 WebGL 2 的浏览器。</div>
+<main id="ui">
+<header>
+<div class="brand">
+<svg viewBox="0 0 64 60" class="mark" aria-hidden="true"><path d="M32 48 3 26 6 17 13 17 15 10 22 10 26 5 32 8 38 5 42 10 49 10 51 17 58 17 61 26Z M32 48 13 17 M32 48 22 10 M32 48V8 M32 48 42 10 M32 48 51 17 M9 44 Q19 39 32 48 Q45 39 55 44 M15 50 Q24 47 32 53 Q40 47 49 50"/><circle cx="32" cy="30" r="17"/></svg>
+<div><h1>潮汐大剧院</h1><small>THE TIDAL THEATRE</small></div>
+</div>
+<nav>
+<button id="cut" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="m2 8 10-5 10 5-10 5z M2 12l10 5 10-5 M2 16l10 5 10-5"/></svg>机械剖面</button>
+<button id="table" aria-expanded="false"><svg viewBox="0 0 24 24"><path d="M3 4h18v16H3zM3 9h18M3 14h18M9 4v16"/></svg>行程表</button>
+<button id="sound" aria-label="开启声音" title="开启声音  M" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M3 9h4l5-4v14l-5-4H3z"/><path id="waves" d="m16 10 5 5m-5 0 5-5"/></svg></button>
+<button id="hide" title="隐藏界面  H" aria-label="隐藏界面"><svg viewBox="0 0 24 24"><path d="M3 9V4h6m6 0h6v5m0 6v5h-6m-6 0H3v-5"/></svg></button>
+</nav></header>
+<section id="section" hidden>
+<div><b>机械剖面</b> <span>拖动画面旋转 · 滚轮缩放</span></div>
+<svg id="lines" width="100%" height="100%"></svg>
+</section>
+<aside hidden id="panel">
+<div class="paneltitle"><h2>部件行程表</h2><button id="close" aria-label="收起行程表">×</button></div>
+<div class="sub">潮位驱动 &nbsp; / &nbsp; 实时读数</div>
+<table><thead><tr><th>部件</th><th>当前位置</th><th>全行程</th></tr></thead><tbody id="readings"></tbody></table>
+<p>钢索等距反向，索轮半径 1.432 m。36 齿轮驱动 18 齿轮，凸轮推杆经 5 倍行程放大，带动十二瓣台面。</p>
+<p>14–72% 合台　72–82% 转镜<br>82–100% 六组声板由内向外张开<br>100% 限位接通，退潮即停演。</p>
+</aside>
+<footer>
+<div class="upper">
+<div id="phase"><i></i><span id="status"></span></div>
+<div id="seats" aria-label="视角">
+<button data-seat="0" aria-pressed="true">主镜头</button><button data-seat="1"><em>Ⅰ</em> 左箱座</button><button data-seat="2"><em>Ⅱ</em> 临水席</button><button data-seat="3"><em>Ⅲ</em> 右楼座</button>
+</div>
+</div>
+<div class="console">
+<div class="film">
+<button id="play" aria-label="播放影片"><svg viewBox="0 0 24 24"><path id="picon" d="M7 4 20 12 7 20Z"/></svg></button>
+<div class="track"><div><label id="filmLabel" for="time">播放影片</label><output id="tc">00:00 <span>/ 00:40</span></output></div><input id="time" type="range" min="0" max="40" value="0" step=".01" aria-label="影片时间"></div>
+</div>
+<div class="track tide"><div><label for="tide"><svg viewBox="0 0 24 24"><path d="M1 9q3 3 6 0t6 0 6 0q2 2 4 0M1 15q3 3 6 0t6 0 6 0q2 2 4 0"/></svg>潮位</label><output id="percent">100%</output></div><input id="tide" aria-label="潮位百分比" type="range" min="0" max="100" step="1" value="100"></div>
+<div class="acts">
+<button id="go">启动演出</button>
+<button id="reset" title="手动重置  R"><svg viewBox="0 0 24 24"><path d="M4 10a8 8 0 1 1 2 8M4 4v6h6"/></svg>重置</button></div>
+</div>
+</footer>
+</main>
+<script src="score.js"></script>
+<script src="engine.js"></script><script src="theatre.js"></script>
+<script src="app.js"></script><script src="export-frames.js"></script>
+</body></html>

@@ -1,0 +1,25 @@
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}body{margin:0;background:#12384d;color:#fff8df;overflow:hidden;font-family:"Avenir Next","PingFang SC","Microsoft YaHei",sans-serif;user-select:none;touch-action:none}canvas{display:block;width:100%;height:100%}#view,#shade,main{position:fixed;inset:0}#shade{background:radial-gradient(ellipse at center,transparent 49%,rgba(25,34,61,.09) 77%,rgba(13,28,51,.32) 110%);pointer-events:none}main{--ink:#0c3344e8;--cream:#fff8de;--honey:#ffdb88;--margin:4.1vmin;font-size:clamp(13px,1.94vmin,27px);letter-spacing:.075em}main[hidden],main [hidden]{display:none!important}
+#brand{text-align:center;position:absolute;left:50%;transform:translateX(-50%);top:4.6vh;width:max-content;color:var(--cream);filter:drop-shadow(0 .25vmin .12vmin #1536475c) drop-shadow(0 1vmin 1.6vmin #123a4d4a)}
+#brand svg{height:4.58vmin;width:auto;color:var(--honey)}
+h1{font:900 min(10vh,14.7vw)/1.17 "Songti SC","STSong","SimSun",serif;margin:.03em -.16em .12em 0;letter-spacing:.16em;-webkit-text-stroke:.023em currentColor;text-shadow:0 .034em 0 #aa6134,0 .05em .14em #19475965}
+#brand div{display:flex;align-items:center;justify-content:center;gap:1.2em;font:700 1.61vmin Georgia,serif;letter-spacing:.45em;color:#ffe0a0}
+#brand i{height:1px;width:6.5vmin;display:inline-block;background:linear-gradient(90deg,transparent,#ffdf9c)}#brand i:last-child{transform:scaleX(-1)}
+nav,#location{position:absolute;display:flex;align-items:center;gap:.62em;top:var(--margin);right:var(--margin)}
+button{display:grid;place-items:center;border:1px solid #ffecbf8c;color:var(--cream);background:#0e3446b5;border-radius:50%;width:2.73em;height:2.73em;cursor:pointer;font:inherit;box-shadow:0 .16em .5em #0b32452e;transition:background .2s}button:hover,button:focus-visible{background:#10757e;color:white;outline:1px solid var(--honey)}
+button svg{width:1.31em;height:1.31em;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round;fill:none}
+#location{left:var(--margin);right:auto;top:calc(var(--margin) + .25em);font-size:1.03em;line-height:2.18;gap:.64em;padding:0 1em;border-radius:2em;background:#0a3143a8;border:1px solid #ffedc654}#pin,#direction{color:var(--honey)}
+#progress{height:.18em;border-radius:4px;background:#fff4;width:5.7em}#progress i{display:block;height:100%;background:var(--honey);border-radius:4px}
+footer{position:absolute;bottom:5.3vh;left:50%;transform:translateX(-50%);display:flex;align-items:center;flex-direction:column;gap:.69em;width:max-content;max-width:96%;text-align:center}
+#help,#task{display:flex;align-items:center;justify-content:center;gap:.52em;text-shadow:0 1px 4px #0025364d;line-height:1.45}
+#help{background:var(--ink);border:1px solid #fae6a9c2;padding:.75em 1.48em;border-radius:3em;box-shadow:0 .36em 1.5em #09293b45,inset 0 0 0 .19em #ffffff0d;font-weight:500}
+#help i{display:inline-block;height:1.17em;width:1px;background:#fffcdf4a;margin:0 .63em}
+kbd{font:700 .87em/1.42 "Avenir Next",sans-serif;display:inline-block;text-shadow:none;border-radius:.34em;min-width:1.83em;padding:.11em .49em;background:var(--cream);color:#18394a;box-shadow:0 .15em 0 #b49160;letter-spacing:.05em}
+#help b{color:var(--honey)}
+#task{color:#153d4d;font-weight:700;letter-spacing:.15em;text-shadow:0 0 .35em #fff,0 0 .6em #fff,0 .05em .05em #fffaee}#task:empty{display:none}
+#message{position:absolute;top:27%;left:50%;transform:translateX(-50%);background:var(--ink);text-align:center;white-space:nowrap;border:1px solid var(--honey);padding:1.55em 3.1em;border-radius:1em;box-shadow:0 .6em 4em #09213488}
+#message strong{display:block;font:700 2em 'Songti SC',serif;letter-spacing:.16em;color:var(--honey);margin-bottom:.35em}
+#map{position:fixed;inset:0;background:#091c2bc4;display:grid;place-items:center;backdrop-filter:blur(8px)}#map img{width:min(92vw,148vh);border:1px solid #ffe9af9e;border-radius:1em}#close{position:absolute;right:2vw;top:2vw;background:#0b354a;font-size:1.3em}
+#touch{display:none}
+@media(pointer:coarse){#touch{position:absolute;display:flex;width:100%;padding:0 3vw;gap:.5em;bottom:2.2vh}#touch b{flex:1}#touch button{font-size:1.35em;background:#0b354ac9}footer{bottom:calc(4vh + 3.68em)}}
+@media(max-width:760px){main{--margin:2vmin;font-size:clamp(10px,1.88vmin,14px)}#help{padding:.7em 1em}#progress{width:3em}}
+@media(max-aspect-ratio:1/1){#brand{top:14vh}#location{gap:.38em}#progress{display:none}#help{flex-wrap:wrap;max-width:93vw}h1{font-size:13vw}#brand div{font-size:2.4vw}}

@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>窑火四季 · 一窑火，四时山</title>
+<link rel="stylesheet" href="player.css">
+<script>if(new URLSearchParams(location.search).get('clean')==='1')document.documentElement.className='clean'</script>
+</head>
+<body>
+<main id="stage">
+<canvas id="film" aria-label="窑火四季，三十五秒三维长镜头"></canvas>
+<div id="loading">窑 火 四 季</div>
+<section id="deck" hidden>
+ <header>导演台<button id="close" title="收起导演台">×</button></header>
+ <div class="label">机位 <small>0 – 3</small></div>
+ <div id="cameras" class="grid">
+ <button>长镜头</button><button>桥边平视</button>
+ <button>瓶耳侧逆光</button><button>瓶口俯拍</button>
+ </div>
+ <div class="label"><label for="yaw">瓶身转角</label><output id="deg"></output></div>
+ <input id="yaw" type="range" min="-180" max="180" step=".1" value="0">
+ <div class="label"><label for="season">桥畔四季</label><button id="auto">随镜头</button></div>
+ <input id="season" type="range" min="0" max="3" step=".01" value="0">
+ <div id="seasons"><button>残雪</button><button>花开</button><button>盛夏</button><button>红叶</button></div>
+ <div class="label">材质对照 <small>G</small></div>
+ <div class="grid" id="glazes"><button>青花施釉</button><button>无釉胎体</button></div>
+ <footer><button id="reset">恢复原镜头</button><button id="save">存为静帧 ↓</button></footer>
+</section>
+<nav id="bar">
+ <div id="caption"><span class="seal">窑火<br>四季</span><span id="chapter">雾起</span></div>
+ <div class="rail"><input aria-label="镜头进度" id="time" type="range" min="0" max="35" step=".001" value="0"></div>
+ <div class="row">
+ <button id="play" title="播放或暂停 · 空格"><svg viewBox="0 0 24 24"><path d="M6 4L20 12L6 20Z"/></svg></button>
+ <button id="back" title="反向播放 · R"><svg viewBox="0 0 24 24"><path d="M12 5L2 12L12 19ZM22 5L12 12L22 19Z"/></svg></button>
+ <time id="clock">00.00</time><time class="dim"> / 35.00</time>
+ <button id="director" title="展开或收起 · D"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M2 7H7M11 7H22M2 17H13M17 17H22"/><circle cx="9" cy="7" r="2"/><circle cx="15" cy="17" r="2"/></svg>导演台</button>
+ <button id="full" title="全屏 · F"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 9V3H9M15 3H21V9M3 15V21H9M15 21H21V15"/></svg></button>
+ </div>
+</nav>
+</main>
+<script src="vendor/three.min.js"></script><script src="ink.js"></script><script src="porcelain.js"></script><script src="kiln.js"></script><script src="film.js"></script><script src="player.js"></script>
+<script src="capture.js"></script></body></html>

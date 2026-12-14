@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>逆风邮局 · Headwind Post</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<canvas id="view" aria-label="逆风邮局 · 按左右方向键行走"></canvas>
+<div id="shade"></div>
+<main id="hud">
+<header id="brand">
+<svg width="166" height="39" viewBox="0 0 166 39" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round">
+ <path d="M58 13H27L32 18H58M58 23H38L44 28H58M108 13H139L134 18H108M108 23H128L122 28H108"/>
+ <path d="M64 8H102V33H64Z M64 8L83 22L102 8 M64 33L78 18M102 33L88 18" stroke-width="2.5"/>
+ <path d="M9 14L11 19L16 21L11 23L9 28L7 23L2 21L7 19ZM157 14L159 19L164 21L159 23L157 28L155 23L150 21L155 19Z" fill="currentColor" stroke="none"/>
+</svg>
+<h1>逆风邮局</h1>
+<div><i></i>HEADWIND POST<i></i></div>
+</header>
+<section id="location">
+ <span id="pin">✦</span><strong id="place"></strong>
+ <div id="progress"><i></i></div>
+ <span id="direction"></span>
+</section>
+<nav>
+<button id="chart" title="关卡俯视图 M" aria-label="关卡俯视图"><svg viewBox="0 0 24 24"><path d="M2 5l6-2 8 3 6-2v15l-6 2-8-3-6 2zm6-2v15m8-12v15"/></svg></button>
+<button id="replay" title="连续通关演示 P" aria-label="通关演示"><svg viewBox="0 0 24 24"><path d="M7 4l13 8-13 8Z" fill="currentColor"/></svg></button>
+<button id="sound" title="声音 V" aria-label="声音"><svg viewBox="0 0 24 24"><path d="M3 9h4l5-5v16l-5-5H3Z"/><path id="waves" d="M16 8q4 4 0 8m3-11q7 7 0 14"/><path id="mute" d="M16 9l6 6m-6 0 6-6"/></svg></button>
+</nav>
+<footer><div id="task"></div><div id="help"></div></footer>
+<div id="message" hidden></div>
+<div id="touch"><button data-k="ArrowLeft">←</button><button data-k="ArrowRight">→</button><button data-k="ArrowUp">↑</button><b></b><button data-k="Space">帆</button><button data-k="KeyE">E</button><button data-k="KeyR">R</button></div>
+<div id="map" hidden><img alt="盐星环线全图及旋桥的俯视路线" src="map.svg"><button id="close" aria-label="关闭地图">×</button></div>
+</main>
+<script src="game.js"></script>
+</body>
+</html>

@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>星轨 · 亚里天文馆</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main id="stage">
+<canvas id="sky" aria-label="可拖动的三维天文仪"></canvas>
+<div id="compare"><span>WIREFRAME</span></div>
+<div id="interface">
+<header>
+<div class="brand">
+<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.25"><circle cx="24" cy="24" r="16.5"/><ellipse cx="24" cy="24" rx="24" ry="7.3" transform="rotate(-33 24 24)"/><path d="M14 4L34 44M20 41H33"/><circle cx="24" cy="24" r="3" fill="currentColor"/><circle cx="37" cy="13" r="2.6" stroke="none" fill="currentColor"/></svg>
+<div><b>星轨</b><small>YALI &nbsp; ORRERY</small></div>
+</div>
+<aside>拖动旋转　·　滚轮缩放　·　选中行星跟随</aside>
+<div class="tools">
+<button id="audio" title="声音 M" aria-label="声音"><svg viewBox="0 0 24 24"><path d="M3 10v4m4-8v12m5-15v18m5-14v10m4-7v4"/><path class="off" d="M3 3l18 18"/></svg></button>
+<button id="frame" title="切换横竖机位 V" aria-label="横竖机位"><svg viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M8 5v14m8-14v14" stroke-dasharray="2 3"/></svg></button>
+<button id="full" title="全屏 F" aria-label="全屏"><svg viewBox="0 0 24 24"><path d="M3 9V3h6m6 0h6v6M9 21H3v-6m18 0v6h-6"/></svg></button>
+</div>
+</header>
+<footer>
+<section id="above">
+<div id="chapter"><small id="tag"></small><strong id="title"></strong></div>
+<div id="picker" hidden></div>
+<button id="take"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="7.5"/><ellipse cx="12" cy="12" rx="12" ry="3.3" transform="rotate(-32 12 12)"/></svg><span>探索天文馆</span></button>
+</section>
+<section id="transport">
+<button id="play" title="播放 / 暂停 Space" aria-label="播放"><svg viewBox="0 0 24 24"></svg></button>
+<time id="count">00:00</time>
+<div id="scrub"><input id="seek" aria-label="影片进度" type="range" min="0" max="15" step=".001" value="0"><i></i><i></i><i></i></div>
+<time>00:15</time>
+<button id="again" title="重新播放 R" aria-label="重新播放"><svg viewBox="0 0 24 24"><path d="M4 10a8.2 8.2 0 1 1 .5 6M4 4v6h6"/></svg></button>
+<button id="wire" title="线框对照 W" aria-label="线框对照"><svg viewBox="0 0 24 24"><path d="M12 2 3 7v10l9 5 9-5V7zM3 7l9 5 9-5M12 12v10M12 2v10m9 5-9-5-9 5"/></svg><span>线框</span></button>
+</section>
+</footer>
+</div>
+</main>
+<div id="status">校准星盘 …</div>
+<script>window.onerror=(m,f,l)=>{document.getElementById('status').innerText=m+'  '+l}</script>
+<script src="vendor/three.js"></script>
+<script src="optics.js"></script>
+<script src="orrery.js"></script>
+<script src="film.js"></script>
+</body></html>

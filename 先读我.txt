@@ -1,0 +1,2 @@
+请先完整解压，打开 index.html。三维场景建议使用支持 WebGL 2 的桌面浏览器。如有问题，请按 README.md 启动本地服务。
+亚里 044 · GPT-6.3 Astra

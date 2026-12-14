@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>我那只箱子呢？ · 汐屿机场</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="ui">
+ <div class="brand"><svg viewBox="0 0 48 48"><path d="M3 26 41 4 29 37 20 28 34 12 15 25Z" fill="currentColor"/><path d="M4 38q8-6 17 0t21 0" fill="none" stroke="currentColor" stroke-width="3.2"/></svg><div><h1>汐屿机场</h1><small>SIYU ISLAND AIRPORT</small></div></div>
+ <nav id="views"><button data-view="0" class="on"><i data-i="layers"></i>全景剖面</button><button data-view="1"><i data-i="focus"></i>跟随行李</button><button data-view="2"><i data-i="eye"></i>箱子视角</button></nav>
+ <div class="topright"><span class="clock"><i data-i="clock"></i><span id="clock">18:20:00</span></span><button id="export" title="导出 1500 件行李的轨迹 JSON"><i data-i="download"></i>导出记录</button></div>
+</header>
+<main id="scene">
+ <canvas id="sky"></canvas><canvas id="air"></canvas><canvas id="world"></canvas>
+ <div id="hud" class="ui">
+  <button id="alert" hidden></button>
+  <div id="levels"></div>
+  <button id="beacon" title="点击跟拍红围巾箱"><b></b>红围巾 <strong>#0001</strong><i data-i="right"></i></button>
+  <div id="focusLabel"></div>
+  <div id="zoom"><button id="plus" title="放大"><i data-i="plus"></i></button><button id="minus" title="缩小"><i data-i="minus"></i></button><button title="复位视角" id="home"><i data-i="home"></i></button></div>
+  <div id="tip"></div>
+ </div>
+ <aside id="drawer" hidden class="ui"><div class="dhead"><h2 id="dtitle"></h2><button id="close"><i data-i="close"></i></button></div><div id="dcontent"></div></aside>
+</main>
+<section id="board" class="ui">
+ <article id="baggage"><button id="portrait" title="跟随红围巾箱"><svg viewBox="0 0 100 100">
+ <defs><linearGradient id="case" x2=".3" y2="1"><stop stop-color="#ffdf74"/><stop offset="1" stop-color="#eb8319"/></linearGradient></defs>
+ <ellipse cx="50" cy="88" rx="34" ry="6" fill="#080f18"/>
+ <path d="M39 29V12Q40 8 44 8H58Q62 8 62 13V29" stroke="#aebcca" fill="none" stroke-width="3"/>
+ <path d="M40 9H61" stroke="#435771" stroke-width="6" stroke-linecap="round"/>
+ <g fill="#020a17" stroke="#56616a" stroke-width="2"><circle cx="33" cy="85" r="5"/><circle cx="68" cy="85" r="5"/></g>
+ <rect x="25" y="22" width="52" height="61" rx="10" fill="#b8661b"/><rect x="22" y="21" width="47" height="61" rx="8" fill="url(#case)" stroke="#f4b13e" stroke-width="1.5"/>
+ <path d="M31 34v38m9-38v38m10-38v38m9-38v38" stroke="#c66a17" stroke-width="3" stroke-linecap="round" opacity=".65"/>
+ <path d="M22 34q30 8 55-1v10q-24 8-55 0Z" fill="#c71c27"/><path d="M21 33q25 7 55-1l1 5q-32 7-56 1Z" fill="#ff4241"/>
+ <path d="M59 39Q76 40 92 60L83 58 80 65Q73 50 59 44" fill="#ff3a36"/>
+ <path d="M58 41Q64 47 58 69L65 63 70 69Q73 49 63 40" fill="#e12524"/><circle cx="60" cy="41" r="6" fill="#ff4838"/>
+ <path d="M25 54l12-4 5 15-12 4Z" fill="#fff4d5"/><path d="M30 57l6-2m-5 5 6-2" stroke="#312736" stroke-width="1.7"/>
+ </svg></button>
+ <div><h2>红围巾 <span class="gold mono">#0001</span></h2><div id="route"></div><button id="trace"><span id="heroState"></span><i data-i="right"></i></button></div>
+ </article>
+ <article id="numbers"><div class="subtitle"><span>行李总览</span><span>12 班次 &nbsp; / &nbsp; 1,500 件</span></div><div id="stats"></div><div id="bar"><b></b><b></b><b></b></div></article>
+ <article id="events"><div class="subtitle"><span>事件日志</span><button id="logs">全部<i data-i="right"></i></button></div><div id="log"></div></article>
+ <article id="dispatch"><button id="swap"><i data-i="swap"></i>调换装载口</button><button id="stop"><i data-i="belt"></i>传送带控制</button></article>
+</section>
+<footer class="ui">
+ <div class="select"><i data-i="film"></i><select id="run"><option value="0">01　常规运行</option><option value="1">02　改道演练</option></select><i data-i="down"></i></div>
+ <div class="controls"><button id="rewind" title="从头复盘"><i data-i="back"></i></button><button id="play" title="播放或暂停（空格）"><i data-i="play"></i></button><button id="step" title="单步 0.1 秒（→）"><i data-i="step"></i></button></div>
+ <span id="time" class="mono"></span><div id="timeline"><input type="range" id="scrub" min="0" max="11069" value="0"><div id="markers"></div></div><span id="duration" class="mono"></span>
+ <div class="select rate"><select id="rate"><option>0.5×</option><option selected>1×</option><option>2×</option><option>5×</option><option>20×</option><option>60×</option></select><i data-i="down"></i></div>
+ <button id="clean" title="纯净画面（H）"><i data-i="expand"></i></button>
+</footer>
+<input type="file" accept=".json,application/json" id="file" hidden>
+<div id="error" hidden></div>
+<script>window.onerror=function(m,s,l){let a=document.getElementById('error');a.hidden=false;a.textContent=m+'  '+l};if(new URLSearchParams(location.search).get('clean')==='1')document.body.classList.add('clean')</script>
+<script src="engine.js"></script><script src="panorama.js"></script><script src="world.js"></script><script src="app.js"></script>
+</body></html>

@@ -1,0 +1,17 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>散场之前 · 75″</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#050811;color:#e7e3d6;font:14px system-ui,sans-serif;height:100dvh;display:flex;flex-direction:column;align-items:center;justify-content:center;overflow:hidden}
+main{position:relative;width:min(100vw,calc((100dvh - 108px)*16/9));aspect-ratio:16/9}canvas{width:100%;height:100%;display:block}footer{width:min(96vw,1120px);padding:10px 8px;display:grid;gap:10px}
+nav{display:flex;align-items:center;gap:12px}strong{letter-spacing:.2em;font: bold 17px serif}button,select{background:#202636;border:1px solid #393e48;color:inherit;font:inherit;border-radius:6px;padding:6px 12px;cursor:pointer}button:hover{background:#414965}
+input{width:100%;margin:0;accent-color:#f7ba68;cursor:pointer}time{font:13px monospace;color:#ffc984}label{white-space:nowrap}label input{width:auto}aside{margin-left:auto;color:#a3b0c6;font-size:12px}
+.clean footer{display:none}.clean main{width:min(100vw,177.77778dvh)}@media(max-width:760px){aside,strong{display:none}nav{gap:5px;font-size:12px}button,select{padding:6px}}
+</style>
+<main><canvas id="film"></canvas></main>
+<footer><input type="range" id="bar" min="0" max="75" step=".001" value="0" aria-label="时间">
+<nav><strong>散 场 之 前</strong><button id="play">▶ 播放</button><time></time><aside></aside>
+<select id="mode"><option value="gray">灰模</option><option value="wire">线框</option><option value="lit">灯光 · 成片</option></select>
+<label><input type="checkbox" checked id="fx"> 拟音</label><label><input type="checkbox" checked id="score"> 配乐</label>
+<button id="full">全屏</button></nav></footer>
+<script src="vendor/three.min.js"></script><script src="sound.js"></script><script src="film.js"></script></html>

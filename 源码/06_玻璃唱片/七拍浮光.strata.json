@@ -1,0 +1,73 @@
+{
+  "version": 1,
+  "name": "七拍浮光",
+  "bpm": 96,
+  "tracks": [
+    {
+      "notes": [
+        0,
+        -1,
+        0,
+        -1,
+        5,
+        -1,
+        4,
+        6
+      ],
+      "beats": 4,
+      "mute": false,
+      "solo": false
+    },
+    {
+      "notes": [
+        0,
+        -1,
+        -1,
+        5,
+        -1,
+        -1,
+        4,
+        -1
+      ],
+      "beats": 4,
+      "mute": false,
+      "solo": false
+    },
+    {
+      "notes": [
+        0,
+        1,
+        3,
+        1,
+        2,
+        4,
+        0,
+        1
+      ],
+      "beats": 4,
+      "mute": false,
+      "solo": false
+    },
+    {
+      "notes": [
+        4,
+        2,
+        0,
+        2,
+        5,
+        4,
+        2,
+        1,
+        4,
+        2,
+        4,
+        2,
+        4,
+        2
+      ],
+      "beats": 7,
+      "mute": false,
+      "solo": false
+    }
+  ]
+}
